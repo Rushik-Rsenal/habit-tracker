@@ -61,6 +61,10 @@ export const renameCategory = async (userId, categoryId, name) => {
 export const removeCategory = async (userId, categoryId) => {
   // gets a category using categoryId
   await getOwnedCategory(userId, categoryId);
-  // Note: once we add habitRepository, we'll also delete all habits in this category here
+
+  // deletes all habits in a particular category
+  await habitRepo.deleteHabitsByCategoryId(categoryId);
+
+  // deletes the category
   await categoryRepo.deleteCategory(categoryId);
 };
