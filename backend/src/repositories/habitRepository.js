@@ -1,4 +1,4 @@
-import admin from 'firebase-admin';
+import { FieldValue } from 'firebase-admin/firestore';
 import { db } from '../config/firebase.js';
 
 // Talks to the habits collection in Firestore, 
@@ -70,8 +70,8 @@ export const toggleHabitDate = async (habitId, date, isCurrentlyCompleted) => {
   
   await docRef.update({
     completedDates: isCurrentlyCompleted
-      ? admin.firestore.FieldValue.arrayRemove(date)
-      : admin.firestore.FieldValue.arrayUnion(date),
+      ? FieldValue.arrayRemove(date)
+      : FieldValue.arrayUnion(date),
   });
 
   // We get the reference to the updated document

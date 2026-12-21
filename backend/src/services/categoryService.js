@@ -1,4 +1,5 @@
 import * as categoryRepo from '../repositories/categoryRepository.js';
+import * as habitRepo from '../repositories/habitRepository.js';
 
 // Services = Contains Business Logic and Validation
 // addCategory enforces a business rule that category name cannot be empty
